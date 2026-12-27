@@ -36,7 +36,7 @@ button{font:inherit;cursor:pointer}.go{width:100%;min-height:48px;border:0;borde
 <article id="lecture" hidden tabindex="-1"><div id="barre"><div><button id="retour">← Retour à la liste</button><span id="nom"></span></div></div><div id="texte"></div></article>
 <script>
 "use strict";
-const $=i=>document.getElementById(i),CLE="pistes_acces",V="ebbb18796e29";let R=null,attente=null,ouvert=null;
+const $=i=>document.getElementById(i),CLE="pistes_acces",V="e075b93150d8";let R=null,attente=null,ouvert=null;
 const net=t=>t.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const lit=async f=>{const r=await fetch(f+"?v="+V);if(!r.ok)throw Error("reseau");return new Uint8Array(await r.arrayBuffer())};
 async function cle(m,sel){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(net(m)),"PBKDF2",false,["deriveKey"]);

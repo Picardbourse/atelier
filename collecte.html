@@ -40,11 +40,10 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1p
 <div id="app" hidden>
  <section id="accueil">
   <h1>Collecte de la notice</h1><p class="doux" id="etat"></p>
+  <p><button class="sec" id="archive">Fabriquer l’archive</button> <span class="doux" id="archmsg" role="status" aria-live="polite">Fichier unique, séries, absences et notice, au format de la notice (environ 12 Mo, une à deux minutes ; de préférence sur un ordinateur).</span></p>
   <div class="note">Base privée. Presque tout est lu par une machine : un passage cité est exact, mais il peut être incomplet ou mal rangé. Un chiffre se relit sur la pièce avant d’être cité. FAIT : lu dans la pièce. HYPOTHÈSE : déduit ou rangé d’après des mots. LECTURE : règle mécanique, à reprendre.</div>
   <label for="q">Chercher une société</label><input id="q" type="search" placeholder="Nom, code ou ISIN" autocomplete="off">
   <ul id="liste"></ul>
-  <h2>Archive au format de la notice</h2><p class="doux">Le fichier unique, les trois séries, les absences et la notice de livraison, réunis en une archive fabriquée sur cet appareil à partir de la base du jour (environ 12 Mo, une à deux minutes). À faire de préférence sur un ordinateur.</p>
-  <button class="sec" id="archive">Fabriquer l’archive</button> <span class="doux" id="archmsg" role="status" aria-live="polite"></span>
   <h2>Dernières pièces entrées</h2><p class="doux" id="nouvinfo"></p><div id="nouv"></div>
  </section>
  <section id="fiche" hidden>

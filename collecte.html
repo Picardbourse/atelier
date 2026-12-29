@@ -43,6 +43,8 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1p
   <div class="note">Base privée. Presque tout est lu par une machine : un passage cité est exact, mais il peut être incomplet ou mal rangé. Un chiffre se relit sur la pièce avant d’être cité. FAIT : lu dans la pièce. HYPOTHÈSE : déduit ou rangé d’après des mots. LECTURE : règle mécanique, à reprendre.</div>
   <label for="q">Chercher une société</label><input id="q" type="search" placeholder="Nom, code ou ISIN" autocomplete="off">
   <ul id="liste"></ul>
+  <h2>Archive au format de la notice</h2><p class="doux">Le fichier unique, les trois séries, les absences et la notice de livraison, réunis en une archive fabriquée sur cet appareil à partir de la base du jour (environ 12 Mo, une à deux minutes). À faire de préférence sur un ordinateur.</p>
+  <button class="sec" id="archive">Fabriquer l’archive</button> <span class="doux" id="archmsg" role="status" aria-live="polite"></span>
   <h2>Dernières pièces entrées</h2><p class="doux" id="nouvinfo"></p><div id="nouv"></div>
  </section>
  <section id="fiche" hidden>
@@ -57,7 +59,7 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1p
 </div>
 <script>
 "use strict";
-const $=i=>document.getElementById(i),CLE="collecte_acces",V="c38d3b87ad0e",TOURS=600000;let K=null,IDX=null,SOC=null,vus=100;
+const $=i=>document.getElementById(i),CLE="collecte_acces",V="a0faa8b7a2a9",TOURS=600000;let K=null,IDX=null,SOC=null,vus=100;
 const net=t=>t.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const lit=async n=>{const r=await fetch(n+"?v="+V,{cache:"no-store"});if(!r.ok)throw Error("reseau");return new Uint8Array(await r.arrayBuffer())};
 async function cle(m,sel){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(net(m)),"PBKDF2",false,["deriveKey"]);
@@ -93,6 +95,21 @@ async function route(){const i=location.hash.slice(1);if(!IDX)return;if(!i||!IDX
 function montre(){const ch=$("champ").value,m=net($("mot").value),E=new Set([...$("etiq").querySelectorAll("input:checked")].map(c=>c.value));
  const L=SOC.r.filter(r=>(!ch||r[1]===ch)&&E.has(r[7])&&(!m||net(r[2]+" "+r[5]).includes(m)));const F=$("faits");F.textContent="";for(const r of L.slice(0,vus))F.append(carte(r,SOC.m));
  $("compte").textContent=L.length.toLocaleString("fr-FR")+" faits"+(L.length>vus?", "+vus+" affichés":"");$("plus").hidden=L.length<=vus}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+async function zip(F){const P=[],C=[];let off=0;const u16=v=>[v&255,v>>>8&255],u32=v=>[v&255,v>>>8&255,v>>>16&255,v>>>24&255],d=new Date(),dt=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),dd=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+ for(const [nom,b] of F){const n=new TextEncoder().encode(nom),z=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()),crc=CRC(b);
+  const tete=[...u16(20),...u16(0x0800),...u16(8),...u16(dt),...u16(dd),...u32(crc),...u32(z.length),...u32(b.length),...u16(n.length),...u16(0)];
+  P.push(new Uint8Array([0x50,0x4b,3,4,...tete]),n,z);C.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...tete,...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),n);off+=30+n.length+z.length}
+ const tc=C.reduce((a,x)=>a+x.length,0);return new Blob([...P,...C,new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(F.length),...u16(F.length),...u32(tc),...u32(off),0,0])],{type:"application/zip"})}
+$("archive").onclick=async()=>{const B=$("archive"),M=$("archmsg");B.disabled=true;
+ try{const q=v=>{v=String(v==null?"":v);return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},L=["societe;mnemo;isin;invariant;champ;valeur;date_fait;date_piece;piece;url_piece;etiquette;remarque\r\n"];let fait=0;
+  const une=async s=>{const o=await clair(await lit("collecte/"+s[0]+".bin"));const t=[];for(const r of o.r)t.push([s[1],s[2],s[0],r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],o.m[r[8]]].map(q).join(";"));fait++;M.textContent=fait+" sociétés sur "+IDX.soc.length;return t.length?t.join("\r\n")+"\r\n":""};
+  for(let i=0;i<IDX.soc.length;i+=6)L.push(...await Promise.all(IDX.soc.slice(i,i+6).map(une)));
+  const enc=new TextEncoder(),F=[["collecte.csv",enc.encode(L.join(""))]];M.textContent="Séries…";const S=await clair(await lit("collecte/series.bin"));for(const n of Object.keys(S))F.push([n,enc.encode(S[n])]);
+  M.textContent="Compression…";const z=await zip(F),a=el("a");a.href=URL.createObjectURL(z);a.download="Collecte notice "+IDX.date+".zip";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  M.textContent="Archive prête : "+(z.size/1048576).toLocaleString("fr-FR",{maximumFractionDigits:1})+" Mo, "+F.length+" fichiers, "+IDX.total.toLocaleString("fr-FR")+" faits."}
+ catch(e){M.textContent="L’archive n’a pas pu être fabriquée. Vérifie ta connexion, puis réessaie."}
+ B.disabled=false};
 $("champ").onchange=()=>{vus=100;montre()};let tm=null;$("mot").oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{vus=100;montre()},250)};$("plus").onclick=()=>{vus+=200;montre()};
 $("q").oninput=e=>liste(e.target.value);$("retour").onclick=()=>{location.hash=""};addEventListener("hashchange",route);
 $("voir").onchange=e=>$("mdp").type=e.target.checked?"text":"password";$("f").onsubmit=e=>{e.preventDefault();entrer($("mdp").value,false)};

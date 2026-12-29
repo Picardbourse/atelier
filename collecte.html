@@ -41,7 +41,7 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1p
  <section id="accueil">
   <h1>Collecte de la notice</h1><p class="doux" id="etat"></p>
   <p><button class="sec" id="archive">Fabriquer l’archive</button> <span class="doux" id="archmsg" role="status" aria-live="polite">Fichier unique, séries, absences et notice, au format de la notice (environ 12 Mo, une à deux minutes ; de préférence sur un ordinateur).</span></p>
-  <div class="note">Base privée. Presque tout est lu par une machine : un passage cité est exact, mais il peut être incomplet ou mal rangé. Un chiffre se relit sur la pièce avant d’être cité. FAIT : lu dans la pièce. HYPOTHÈSE : déduit ou rangé d’après des mots. LECTURE : règle mécanique, à reprendre.</div>
+  <div class="note">Base privée. Presque tout est lu par une machine : un passage cité est exact, mais il peut être incomplet ou mal rangé. Un chiffre se relit sur la pièce avant d’être cité. Phrases de communiqués : environ 84 sur 100 sont dans le bon champ (mesure du 29/12/2026), mais beaucoup de faits ne sont pas relevés : une absence ne dit rien. FAIT : lu dans la pièce. HYPOTHÈSE : déduit ou rangé d’après des mots. LECTURE : règle mécanique, à reprendre.</div>
   <label for="q">Chercher une société</label><input id="q" type="search" placeholder="Nom, code ou ISIN" autocomplete="off">
   <ul id="liste"></ul>
   <h2>Dernières pièces entrées</h2><p class="doux" id="nouvinfo"></p><div id="nouv"></div>
@@ -58,7 +58,7 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1p
 </div>
 <script>
 "use strict";
-const $=i=>document.getElementById(i),CLE="collecte_acces",V="a0faa8b7a2a9",TOURS=600000;let K=null,IDX=null,SOC=null,vus=100;
+const $=i=>document.getElementById(i),CLE="collecte_acces",V="d725b61b5764",TOURS=600000;let K=null,IDX=null,SOC=null,vus=100;
 const net=t=>t.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const lit=async n=>{const r=await fetch(n+"?v="+V,{cache:"no-store"});if(!r.ok)throw Error("reseau");return new Uint8Array(await r.arrayBuffer())};
 async function cle(m,sel){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(net(m)),"PBKDF2",false,["deriveKey"]);

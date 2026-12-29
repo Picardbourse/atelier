@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Accès protégé</title>
+<style>
+:root{--fond:#f3f5f8;--carte:#fff;--encre:#16212c;--doux:#566473;--trait:#dce1e7;--accent:#1d5d8c;--err:#b3261e;--fait:#1f6f43;--hyp:#8a5a00;--lec:#6b3fa0}
+@media(prefers-color-scheme:dark){:root{--fond:#0f141a;--carte:#182029;--encre:#e7ecf1;--doux:#9ba8b5;--trait:#2b3541;--accent:#82bbe3;--err:#f28b82;--fait:#7fd1a2;--hyp:#e6b659;--lec:#c3a2ee}}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--fond);color:var(--encre);font:17px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+#porte{min-height:100vh;display:grid;place-items:center;padding:24px}#porte form{width:min(100%,400px)}
+h1.p{font-size:1.5rem;line-height:1.25;margin:0 0 8px}#porte p{margin:0 0 18px;color:var(--doux)}
+label{display:block;margin:0 0 6px}input[type=password],input[type=text],input[type=search],select{width:100%;min-height:48px;font:inherit;padding:8px 12px;border:1px solid var(--trait);border-radius:8px;background:var(--carte);color:inherit}
+.case{display:flex;gap:10px;align-items:center;margin:12px 0;min-height:32px}.case input{width:20px;height:20px;accent-color:var(--accent)}
+button{font:inherit;cursor:pointer;color:inherit}.go{width:100%;min-height:48px;border:0;border-radius:8px;background:var(--accent);color:var(--fond);font-weight:600}.go:disabled{opacity:.6}
+#msg{min-height:1.6em;margin-top:12px!important;color:var(--err)!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#app{max-width:860px;margin:auto;padding:18px 16px 90px}
+#app h1{font-size:1.45rem;line-height:1.25;margin:.2em 0 .1em}#app h2{font-size:1.15rem;margin:1.6em 0 .5em}
+.doux{color:var(--doux);font-size:.92rem}.note{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:.95rem}
+.grille{display:grid;gap:10px;grid-template-columns:1fr}@media(min-width:640px){.grille{grid-template-columns:1fr 1fr}}
+#liste{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+#liste button{width:100%;text-align:left;min-height:44px;padding:6px 10px;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+#liste small{display:block;color:var(--doux);font-size:.78rem}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.puces label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:4px 10px;min-height:40px;border:1px solid var(--trait);border-radius:20px;background:var(--carte);font-size:.92rem}
+.puces input{accent-color:var(--accent);width:18px;height:18px}
+.f{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:12px 14px;margin:10px 0;overflow-wrap:anywhere}
+.f .t{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:.85rem;color:var(--doux);margin-bottom:4px}
+.f .c{font-weight:600;color:var(--encre)}.e{font-weight:600;font-size:.78rem;letter-spacing:.03em}.e.FAIT{color:var(--fait)}.e.HYP{color:var(--hyp)}.e.LEC{color:var(--lec)}
+.f p{margin:0 0 6px}.f a{color:var(--accent)}.f details{font-size:.88rem;color:var(--doux)}.f summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.sec{min-height:44px;padding:0 14px;border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+#haut{position:sticky;top:0;background:var(--fond);padding:8px 0;z-index:2;border-bottom:1px solid var(--trait);display:flex;gap:10px;align-items:center;justify-content:space-between}
+#haut b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1px solid var(--trait);padding:6px 8px 6px 0;text-align:left}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tab{overflow-x:auto}
+</style></head><body>
+<main id="porte"><form id="f"><h1 class="p">Collecte de la notice</h1><p>Cette page est réservée. Tape les six mots reçus, dans l’ordre et séparés par des espaces.</p>
+<label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+<label class="case"><input type="checkbox" id="voir">Afficher ce que je tape</label>
+<label class="case"><input type="checkbox" id="garder" checked>Retenir sur cet appareil</label>
+<button class="go" id="go">Ouvrir</button><p id="msg" role="status" aria-live="polite"></p></form></main>
+<div id="app" hidden>
+ <section id="accueil">
+  <h1>Collecte de la notice</h1><p class="doux" id="etat"></p>
+  <div class="note">Base privée. Presque tout est lu par une machine : un passage cité est exact, mais il peut être incomplet ou mal rangé. Un chiffre se relit sur la pièce avant d’être cité. FAIT : lu dans la pièce. HYPOTHÈSE : déduit ou rangé d’après des mots. LECTURE : règle mécanique, à reprendre.</div>
+  <label for="q">Chercher une société</label><input id="q" type="search" placeholder="Nom, code ou ISIN" autocomplete="off">
+  <ul id="liste"></ul>
+  <h2>Dernières pièces entrées</h2><p class="doux" id="nouvinfo"></p><div id="nouv"></div>
+ </section>
+ <section id="fiche" hidden>
+  <div id="haut"><button class="sec" id="retour">← Sociétés</button><b id="nom"></b></div>
+  <p class="doux" id="resume"></p>
+  <div class="grille"><div><label for="champ">Champ</label><select id="champ"></select></div><div><label for="mot">Mot dans le texte</label><input id="mot" type="search" autocomplete="off"></div></div>
+  <div class="puces" id="etiq"></div>
+  <p class="doux" id="compte" role="status" aria-live="polite"></p>
+  <div id="faits"></div><button class="sec" id="plus" hidden>Afficher la suite</button>
+  <div id="titres"></div>
+ </section>
+</div>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),CLE="collecte_acces",V="261df7d9bf77",TOURS=600000;let K=null,IDX=null,SOC=null,vus=100;
+const net=t=>t.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const lit=async n=>{const r=await fetch(n+"?v="+V,{cache:"no-store"});if(!r.ok)throw Error("reseau");return new Uint8Array(await r.arrayBuffer())};
+async function cle(m,sel){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(net(m)),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:sel,iterations:TOURS},k,{name:"AES-GCM",length:256},false,["decrypt"])}
+async function clair(b){const d=await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},K,b.slice(12));
+ return JSON.parse(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("gzip"))).text())}
+const garde=m=>{try{m===null?localStorage.removeItem(CLE):localStorage.setItem(CLE,m)}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const jour=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d.slice(8)+"/"+d.slice(5,7)+"/"+d.slice(0,4):(/^\d{4}-\d\d$/.test(d)?d.slice(5)+"/"+d.slice(0,4):d);
+async function entrer(m,memo){$("go").disabled=true;$("msg").textContent=memo?"":"Ouverture…";
+ try{const s=await lit("collecte/sel.bin");K=await cle(m,s);try{IDX=await clair(await lit("collecte/index.bin"))}catch(e){if(e.message==="reseau")throw e;throw Error("mdp")}
+  if($("garder").checked||memo)garde(m);else garde(null);$("porte").hidden=true;$("app").hidden=false;document.title="Collecte de la notice";accueil();route()}
+ catch(e){if(e.message==="mdp"){garde(null);$("msg").textContent="Mot de passe non reconnu. Vérifie l’orthographe et l’ordre des mots."}else $("msg").textContent="Chargement impossible. Vérifie ta connexion, puis réessaie."}
+ $("go").disabled=false}
+function carte(r,M,soc){const d=el("article","f"),t=el("div","t");if(soc)t.append(el("span","c",soc));t.append(el("span","c",(IDX.lib[r[1]]||r[1])));
+ const E=r[7]==="FAIT"?"FAIT":r[7].startsWith("HYP")?"HYP":"LEC";t.append(el("span","e "+E,r[7]));
+ t.append(el("span","",(r[3]!=="n.d."?"fait : "+jour(r[3])+" · ":"")+"pièce : "+jour(r[4])));d.append(t,el("p","",r[2]));
+ const p=el("p","doux");if(/^https?:\/\//.test(r[6])){const a=el("a","",r[5]||"pièce");a.href=r[6];a.target="_blank";a.rel="noopener noreferrer";p.append(a)}else p.textContent=r[5];d.append(p);
+ const rem=M?M[r[8]]:r[8];if(rem){const x=el("details");x.append(el("summary","","Remarque de collecte"),el("p","",rem));d.append(x)}return d}
+function accueil(){$("etat").textContent="Mise à jour du "+jour(IDX.date)+" · "+IDX.total.toLocaleString("fr-FR")+" faits · "+IDX.soc.length+" sociétés";liste("");
+ $("nouvinfo").textContent=IDX.nouv.length?"Faits dont la pièce date des quatorze derniers jours ("+IDX.nouv.length+(IDX.nouvtot>IDX.nouv.length?" affichés sur "+IDX.nouvtot:"")+").":"Aucune pièce des quatorze derniers jours.";
+ const N=$("nouv");N.textContent="";for(const r of IDX.nouv){const c=carte(r.slice(1),null,IDX.nom[r[0]]);c.style.cursor="pointer";c.addEventListener("click",e=>{if(!e.target.closest("a,summary"))location.hash="#"+r[0]});N.append(c)}}
+function liste(q){const L=$("liste");L.textContent="";const n=net(q);for(const s of IDX.soc){if(n&&!net(s[1]+" "+s[2]+" "+s[0]).includes(n))continue;const li=el("li"),b=el("button","",s[1]);b.append(el("small","",s[2]+" · "+s[3].toLocaleString("fr-FR")+" faits"));b.onclick=()=>location.hash="#"+s[0];li.append(b);L.append(li)}}
+async function route(){const i=location.hash.slice(1);if(!IDX)return;if(!i||!IDX.nom[i]){$("fiche").hidden=true;$("accueil").hidden=false;return}
+ $("accueil").hidden=true;$("fiche").hidden=false;$("nom").textContent=IDX.nom[i];$("faits").textContent="";$("titres").textContent="";$("compte").textContent="Chargement…";scrollTo(0,0);
+ try{SOC=await clair(await lit("collecte/"+i+".bin"))}catch(e){$("compte").textContent="Chargement impossible. Vérifie ta connexion, puis recharge la page.";return}
+ if(location.hash.slice(1)!==i)return;const C={};for(const r of SOC.r)C[r[1]]=(C[r[1]]||0)+1;const S=$("champ");S.textContent="";S.append(new Option("Tous les champs ("+SOC.r.length+")",""));
+ let g=null,gi="";for(const [inv,ch] of IDX.champs){if(!C[ch])continue;if(inv!==gi){g=document.createElement("optgroup");g.label=IDX.inv[inv]||inv;S.append(g);gi=inv}g.append(new Option((IDX.lib[ch]||ch)+" ("+C[ch]+")",ch))}
+ const P=$("etiq");P.textContent="";for(const e of ["FAIT","HYPOTHÈSE","LECTURE"]){const n=SOC.r.filter(r=>r[7]===e).length;if(!n)continue;const l=el("label"),c=el("input");c.type="checkbox";c.checked=true;c.value=e;c.onchange=montre;l.append(c,document.createTextNode(e+" ("+n+")"));P.append(l)}
+ $("mot").value="";$("resume").textContent=SOC.r.length.toLocaleString("fr-FR")+" faits, du plus récent au plus ancien d’après la date de la pièce.";vus=100;montre();
+ if(SOC.t&&SOC.t.length){const T=$("titres");T.append(el("h2","","Nombre d’actions et de droits de vote"));const w=el("div","tab"),tb=el("table"),h=el("tr");for(const x of ["Date d’arrêté","Actions","Droits de vote"])h.append(el("th","",x));tb.append(h);
+  for(const t of SOC.t){const tr=el("tr");tr.append(el("td","",jour(t[0])),el("td","n",t[1]?Number(t[1]).toLocaleString("fr-FR"):""),el("td","n",t[2]?Number(t[2]).toLocaleString("fr-FR"):""));tb.append(tr)}w.append(tb);T.append(w)}}
+function montre(){const ch=$("champ").value,m=net($("mot").value),E=new Set([...$("etiq").querySelectorAll("input:checked")].map(c=>c.value));
+ const L=SOC.r.filter(r=>(!ch||r[1]===ch)&&E.has(r[7])&&(!m||net(r[2]+" "+r[5]).includes(m)));const F=$("faits");F.textContent="";for(const r of L.slice(0,vus))F.append(carte(r,SOC.m));
+ $("compte").textContent=L.length.toLocaleString("fr-FR")+" faits"+(L.length>vus?", "+vus+" affichés":"");$("plus").hidden=L.length<=vus}
+$("champ").onchange=()=>{vus=100;montre()};let tm=null;$("mot").oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{vus=100;montre()},250)};$("plus").onclick=()=>{vus+=200;montre()};
+$("q").oninput=e=>liste(e.target.value);$("retour").onclick=()=>{location.hash=""};addEventListener("hashchange",route);
+$("voir").onchange=e=>$("mdp").type=e.target.checked?"text":"password";$("f").onsubmit=e=>{e.preventDefault();entrer($("mdp").value,false)};
+let s=null;try{s=localStorage.getItem(CLE)}catch(e){}if(s)entrer(s,true);
+</script></body></html>

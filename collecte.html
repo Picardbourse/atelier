@@ -58,7 +58,7 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1p
 </div>
 <script>
 "use strict";
-const $=i=>document.getElementById(i),CLE="collecte_acces",V="0e9d7165c8d8",TOURS=600000;let K=null,IDX=null,SOC=null,vus=100;
+const $=i=>document.getElementById(i),CLE="collecte_acces",V="cccf5f199e03",TOURS=600000;let K=null,IDX=null,SOC=null,vus=100;
 const net=t=>t.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const lit=async n=>{const r=await fetch(n+"?v="+V,{cache:"no-store"});if(!r.ok)throw Error("reseau");return new Uint8Array(await r.arrayBuffer())};
 async function cle(m,sel){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(net(m)),"PBKDF2",false,["deriveKey"]);
